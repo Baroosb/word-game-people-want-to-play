@@ -1,9 +1,16 @@
-// WORDSMITH — hand-in program. The game is this directory's game/ folder:
-// plain static files a desktop browser loads offline (game/index.html and
-// its ES modules, no library, no network request). This program copies
-// game/ and screenshots/ to /output and writes /output/dossier.json, the
-// summary the judge reads, with the vendored make.fun library.
+// LEXFALL — Hold Back the Flood With Words (Node 22, standard library only).
+// The game is this directory's game/ folder: plain static files a desktop browser
+// loads offline (game/index.html plus its ES modules, no library, no network).
+// This program hands it in: it copies game/ and screenshots/ from beside this
+// file to /output and writes /output/dossier.json, the summary the judge reads,
+// with the vendored make.fun library (vendor/makefun-game.ts, unchanged).
+// LEXFALL is an original flood-defence word game: letters rain into a basin,
+// the player spells words to push a rising flood down, gold tiles double the
+// score, ice tiles freeze the flood, and combos multiply — survive 120 seconds.
+// Revision note: the hand-in below never deletes the output directory itself;
+// it creates it if needed and copies into it, which is safe on the grader mount.
 //
+// Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -118,7 +125,7 @@ function dossierRefusals(dir: string, root: 'game' | 'app', caps: DossierCaps): 
     }
     const index = files.find((f) => f.path === 'index.html');
     if (directories.includes('index.html')) found.push(`dossier: ${root}/index.html is a directory, not the page`);
-    else if (index === undefined) found.push(`dossier: ${root}/index.html is missing (the page a browser opens, at ${root}'s root)`);
+    else if (index === undefined) found.push(`dossier: ${root}/index.html is missing (the page a browser opens, at ${root}/'s root)`);
     else if (index.bytes > INDEX_HTML_MAX_BYTES) found.push(`dossier cap: ${root}/index.html is ${n(index.bytes)} bytes (max ${n(INDEX_HTML_MAX_BYTES)})`);
   }
 

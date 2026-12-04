@@ -4,13 +4,13 @@
 [![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/Baroosb/word-game-people-want-to-play/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 [![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/Baroosb/word-game-people-want-to-play/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-**WORDSMITH** — a forge-themed word game. You get a rack of 9 letter tiles and 90 seconds: lay words on the anvil and forge them for points. Letter points × a length bonus × a combo multiplier for chaining words quickly; words of 5+ letters stoke the fire for +2 seconds; one golden MOLTEN tile per rack is wild and counts double. A 177,000-word dictionary judges every forge, every rack is guaranteed forgeable, and the round ends with a smith's grade from Bellow Boy to Grandmaster of the Forge. Static files, no build, no network — keyboard or mouse.
+LEXFALL — Hold Back the Flood With Words. An original flood-defence word game: letters rain into a basin, you spell words to push a rising flood down before it hits 100%, gold tiles double your score, ice tiles freeze the flood for 5 seconds, and chained words build a combo multiplier. Survive 120 seconds across escalating levels.
 
 ## Run it
 
 ```sh
-python3 -m http.server --directory game 8080
-# then open http://localhost:8080 in desktop Chrome
+node serve.ts
+# then open http://localhost:8080
 ```
 
 ---
