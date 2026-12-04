@@ -1,80 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WORDSMITH — Forge Words Against the Clock</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEXFALL — Hold Back the Flood With Words</title><link rel="stylesheet" href="./style.css"></head>
 <body>
-<canvas id="embers"></canvas>
-
-<header id="hud" class="hidden">
-  <div class="hud-box">
-    <div class="hud-label">SCORE</div>
-    <div id="score" class="hud-value">0</div>
-  </div>
-  <div class="hud-box hud-time">
-    <div class="hud-label">TIME</div>
-    <div id="clock" class="hud-value">90</div>
-    <div id="timebar"><div id="timefill"></div></div>
-  </div>
-  <div class="hud-box">
-    <div class="hud-label">COMBO</div>
-    <div id="combo" class="hud-value">×1.0</div>
-  </div>
-</header>
-
-<main>
-  <!-- Title / how to play -->
-  <section id="screen-start" class="screen">
-    <h1 class="logo">WORD<span>SMITH</span></h1>
-    <p class="tagline">Forge words from raw letters before the fire dies.</p>
-    <div class="panel howto">
-      <h2>HOW TO PLAY</h2>
-      <ul>
-        <li><b>Your rack holds 9 letter tiles.</b> Type letters (or click tiles) to lay a word on the anvil — 3 letters or more.</li>
-        <li><b>ENTER forges the word.</b> Real words score their letter points × a length bonus. Longer words score much more — and words of 5+ letters <b>stoke the fire: +2 seconds</b>.</li>
-        <li><b>The golden MOLTEN tile is wild</b> — it becomes any letter and its points count double. Spend it on a long word.</li>
-        <li><b>Chain words fast to raise your COMBO</b> — every quick forge multiplies the next word, up to ×3. A word the dictionary rejects breaks the combo.</li>
-        <li><b>90 seconds.</b> When the fire dies, the round ends. SPACE shuffles the rack, ? asks the forge spirit for a hint.</li>
-      </ul>
-      <p class="controls-line">Controls: <b>keyboard</b> or <b>mouse</b> · ENTER forge · BACKSPACE remove a letter · SPACE shuffle · ? hint</p>
-    </div>
-    <button id="btn-start" class="big-btn">LIGHT THE FORGE</button>
-  </section>
-
-  <!-- The forge -->
-  <section id="screen-game" class="screen hidden">
-    <div id="feedback"></div>
-    <div id="anvil-wrap">
-      <div class="anvil-label">ON THE ANVIL</div>
-      <div id="anvil"></div>
-      <div id="anvil-score"></div>
-    </div>
-    <div id="rack"></div>
-    <div class="btn-row">
-      <button id="btn-forge" class="big-btn">FORGE IT ⏎</button>
-      <button id="btn-shuffle" class="small-btn">Shuffle (Space)</button>
-      <button id="btn-hint" class="small-btn">Hint (?)</button>
-      <button id="btn-sound" class="small-btn">Sound: on</button>
-    </div>
-    <div id="forged-log"></div>
-  </section>
-
-  <!-- Round over -->
-  <section id="screen-end" class="screen hidden">
-    <h1 class="logo small">THE FIRE DIES</h1>
-    <div class="panel end-panel">
-      <div class="end-grade" id="end-grade">APPRENTICE</div>
-      <div class="end-score" id="end-score">0</div>
-      <div class="end-stats" id="end-stats"></div>
-      <div class="end-best" id="end-best"></div>
-    </div>
-    <button id="btn-again" class="big-btn">FORGE AGAIN</button>
-  </section>
-</main>
-
-<script type="module" src="js/game.js"></script>
-</body>
-</html>
+<div class="app">
+  <header><div class="logo">LEX<span>FALL</span></div><div class="tag">Spell words. Push the flood DOWN. Survive 2 minutes.</div>
+  <div class="hud"><div>SCORE <b id="score">0</b></div><div id="combo">COMBO —</div><div id="level">LEVEL 1</div><div>⏱ <b id="time">120s</b></div></div></header>
+  <main>
+    <section class="left">
+      <div class="howto"><h2>HOW TO PLAY</h2>
+      <p>🌊 The <b>flood rises every second</b> — if it hits 100%, you drown.</p>
+      <p>🔤 <b>Click letters</b> (or type) to spell any word of <b>3+ letters</b>, then press <b>ENTER / SUBMIT</b>.</p>
+      <p>⬇️ Every valid word <b>pushes the flood down</b> — longer words push harder and score more.</p>
+      <p>✨ <b>GOLD tile = 2× points</b> · ❄️ <b>ICE tile = freezes the flood for 5 seconds</b></p>
+      <p>🔥 Chain words without a mistake to build your <b>COMBO multiplier</b>. Level up every 5 words — the flood gets faster!</p>
+      <p class="keys">CONTROLS: Mouse click · Keyboard typing · Enter = submit · Backspace = undo · Esc = clear</p></div>
+      <div class="foundWrap"><h3>WORDS FOUND</h3><div id="found"></div></div>
+    </section>
+    <section class="center">
+      <div id="current">Tap letters…</div><div id="msg" data-kind="info">Tap letters to spell a word!</div>
+      <div id="board"></div>
+      <div class="actions"><button id="submitBtn" class="primary">✓ SUBMIT WORD</button><button id="undoBtn">⌫ UNDO</button><button id="clearBtn">✕ CLEAR</button></div>
+    </section>
+    <aside class="floodWrap"><div id="floodLabel">FLOOD 18%</div><div class="floodTank"><div id="floodFill"></div><div class="waves">🌊</div></div><p class="floodHint">Keep it<br>below 100%!</p></aside>
+  </main>
+  <div id="startPanel" class="overlay"><div class="card"><h1>LEX<span>FALL</span></h1><p class="big">A word game where words are your dam.</p><p>Letters rain into the basin. Spell words to drain the flood before it swallows the board. Gold doubles, ice freezes, combos multiply — how long can you hold the water back?</p><button id="startBtn" class="primary huge">▶ START — HOLD THE FLOOD</button><p class="keys">Click or type letters · Enter submits · 120 seconds · Flood at 100% = game over</p></div></div>
+  <div id="endPanel" class="overlay" style="display:none"><div class="card"><h1>GAME OVER</h1><p id="endStats"></p><button id="againBtn" class="primary huge">↻ PLAY AGAIN</button></div></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
